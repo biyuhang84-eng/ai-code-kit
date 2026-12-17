@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-code-kit"
+version = "0.1.0"
+description = "Claude Code / Cursor / Codex 多渠道安全切换、双协议并发测速与一键排错 CLI"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "typer>=0.12.0",
+    "httpx>=0.27.0",
+    "rich>=13.7.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0"]
+
+[project.scripts]
+ai-code-kit = "ai_code_kit.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
